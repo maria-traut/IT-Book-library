@@ -1,8 +1,9 @@
-async function fetchBooks() {
-  const response = await fetch("http://localhost:4730/books");
-  console.log(response);
-  const data = await response.json();
-  return data;
-}
+import { fetchBooks } from "./api.js";
+import { createBookRow } from "../types/books.js";
 
-fetchBooks();
+const bookTable = document.getElementById("book-table") as HTMLTableElement;
+
+const books = await fetchBooks();
+
+const bookList = books.map((book) => createBookRow(book));
+bookTable.append(...bookList);
