@@ -1,23 +1,25 @@
 import { fetchBooks } from "./api.js";
-import { getBookRow } from "../types/books.js";
+import { getBookRow } from "../types/types.js";
+import type { TPublisherFilter } from "../types/types.js";
 
-const bookTable = document.getElementById("book-table") as HTMLTableElement;
+const bookTableBody = document.getElementById(
+  "book-table-body",
+) as HTMLTableSectionElement;
 const searchForm = document.getElementById("search-form") as HTMLFormElement;
-const searchResultsList =
-  document.querySelector<HTMLUListElement>("#search-results");
+const noResultsMessage = document.getElementById(
+  "no-results-message",
+) as HTMLDivElement;
 const searchInput = document.getElementById("query") as HTMLInputElement;
 const filterSelection = document.getElementById(
   "by-publisher",
 ) as HTMLSelectElement;
-
-if (!searchResultsList) {
-  throw new Error("HTML broken...");
-}
+const bookCount = document.getElementById("book-count") as HTMLHeadingElement;
 
 const books = await fetchBooks();
 
 const bookList = books.map((book) => getBookRow(book));
-bookTable.append(...bookList);
+bookTableBody.append(...bookList);
+updateBookCount(books.length);
 
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -28,8 +30,8 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
   searchInput.value = "";
-  searchResultsList.innerHTML = "";
-  // bookTable.innerHTML = "";
+  noResultsMessage.innerHTML = "";
+  bookTableBody.innerHTML = "";
 
   const foundBooks = books
     .filter((book) => book.title.toLowerCase().includes(query.toLowerCase()))
@@ -38,25 +40,31 @@ searchForm.addEventListener("submit", async (event) => {
   if (foundBooks.length <= 0) {
     const p = document.createElement("p");
     p.textContent = "No search results found. Try another term.";
-    searchResultsList.append(p);
+    noResultsMessage.append(p);
   }
 
-  searchResultsList.append(...foundBooks);
+  bookTableBody.append(...foundBooks);
+  updateBookCount(foundBooks.length);
 });
 
 filterSelection.addEventListener("change", () => {
-  const selectedValue = filterSelection.value;
-  bookTable.innerHTML = "";
+  const selectedValue = filterSelection.value as TPublisherFilter;
+  bookTableBody.innerHTML = "";
 
   if (selectedValue === "-") {
     const allBooks = books.map((book) => getBookRow(book));
-    bookTable.append(...allBooks);
+    bookTableBody.append(...allBooks);
+    updateBookCount(allBooks.length);
     return;
   }
 
-  const filteredBooks = books.filter(
-    (book) => book.publisher.toLowerCase() === selectedValue,
-  );
-  const filterOption = filteredBooks.map((book) => getBookRow(book));
-  bookTable.append(...filterOption);
+  const filteredBooks = books
+    .filter((book) => book.publisher.toLowerCase() === selectedValue)
+    .map((book) => getBookRow(book));
+  bookTableBody.append(...filteredBooks);
+  updateBookCount(filteredBooks.length);
 });
+
+function updateBookCount(count: number) {
+  bookCount.textContent = `${count} Books displayed`;
+}

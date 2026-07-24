@@ -5,6 +5,8 @@ export interface IBook {
   publisher: string;
 }
 
+export type TPublisherFilter = "-" | "leanpub" | "mcgraw-hill";
+
 export function getBookRow(book: IBook): HTMLTableRowElement {
   const bookRow = document.createElement("tr");
 
