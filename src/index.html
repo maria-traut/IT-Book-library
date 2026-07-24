@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="style.css" />
     <!-- You should properly set the path from the main file. -->
     <title>Document</title>
+    <script type="module" src="index.ts"></script>
   </head>
   <body>
     <header class="header">
@@ -32,10 +33,10 @@
           <div class="column"><p class="logo">IT.Book.Library</p></div>
           <div class="column">
             <nav class="mainnav">
-              <a href="index.html" class="mainnav-link mainnav-link--active"
+              <a href="/index" class="mainnav-link mainnav-link--active"
                 >Books</a
               >
-              <a href="favorite.html" class="mainnav-link"
+              <a href="/favorite" class="mainnav-link"
                 >Favorites <span class="mainnav-number">2</span></a
               >
             </nav>
@@ -94,7 +95,7 @@
                 <td>Kevin Sahin</td>
                 <td>Leanpub</td>
                 <td>
-                  <button class="button" onclick="location.href='detail.html'">
+                  <button class="button" onclick="location.href = '/detail'">
                     Detail
                   </button>
                 </td>
@@ -123,7 +124,7 @@
                 <td>Kevin Sahin</td>
                 <td>Leanpub</td>
                 <td>
-                  <button class="button" onclick="location.href='detail.html'">
+                  <button class="button" onclick="location.href = '/detail'">
                     Detail
                   </button>
                 </td>
