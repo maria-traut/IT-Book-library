@@ -47,9 +47,9 @@
     <main class="container">
       <h2>2 Books displayed</h2>
       <section class="row filter-search">
-        <form action="#" class="column">
+        <form id="search-form" action="#" class="column">
           <label for="search">Search by Title</label>
-          <input type="text" id="search" />
+          <input type="text" id="query" name="query" />
         </form>
 
         <form action="#" class="column column-33">
@@ -61,6 +61,7 @@
           </select>
         </form>
       </section>
+      <ul id="search-results"></ul>
       <section class="row">
         <div class="column">
           <table id="book-table">

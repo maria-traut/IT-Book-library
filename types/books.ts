@@ -5,7 +5,7 @@ export interface IBook {
   publisher: string;
 }
 
-export function createBookRow(book: IBook): HTMLTableRowElement {
+export function getBookRow(book: IBook): HTMLTableRowElement {
   const bookRow = document.createElement("tr");
 
   const title = document.createElement("td");
