@@ -12,9 +12,13 @@ export interface IBook {
   userId: number;
 }
 
+type TBookPreview = Pick<IBook, "title" | "author" | "isbn" | "publisher">;
+
+export type TBookDetails = Omit<IBook, "id" | "isbn" | "price" | "userId">;
+
 export type TPublisherFilter = "-" | "leanpub" | "mcgraw-hill";
 
-export function getBookRow(book: IBook): HTMLTableRowElement {
+export function getBookRow(book: TBookPreview): HTMLTableRowElement {
   const bookRow = document.createElement("tr");
 
   const title = document.createElement("td");

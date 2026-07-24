@@ -21,6 +21,7 @@ const bookList = books.map((book) => getBookRow(book));
 bookTableBody.append(...bookList);
 updateBookCount(books.length);
 
+//search
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.target as HTMLFormElement;
@@ -47,6 +48,7 @@ searchForm.addEventListener("submit", async (event) => {
   updateBookCount(foundBooks.length);
 });
 
+//filter
 filterSelection.addEventListener("change", () => {
   const selectedValue = filterSelection.value as TPublisherFilter;
   bookTableBody.innerHTML = "";
@@ -65,6 +67,7 @@ filterSelection.addEventListener("change", () => {
   updateBookCount(filteredBooks.length);
 });
 
+// count
 function updateBookCount(count: number) {
   bookCount.textContent = `${count} Books displayed`;
 }
