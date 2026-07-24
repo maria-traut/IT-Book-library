@@ -1,4 +1,4 @@
-import type { IBook } from "../types/books.js";
+import type { IBook } from "../types/types.js";
 
 export async function fetchBooks(): Promise<IBook[]> {
   const response = await fetch("http://localhost:4730/books");
