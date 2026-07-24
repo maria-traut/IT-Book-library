@@ -6,6 +6,9 @@ const searchForm = document.getElementById("search-form") as HTMLFormElement;
 const searchResultsList =
   document.querySelector<HTMLUListElement>("#search-results");
 const searchInput = document.getElementById("query") as HTMLInputElement;
+const filterSelection = document.getElementById(
+  "by-publisher",
+) as HTMLSelectElement;
 
 if (!searchResultsList) {
   throw new Error("HTML broken...");
@@ -39,4 +42,21 @@ searchForm.addEventListener("submit", async (event) => {
   }
 
   searchResultsList.append(...foundBooks);
+});
+
+filterSelection.addEventListener("change", () => {
+  const selectedValue = filterSelection.value;
+  bookTable.innerHTML = "";
+
+  if (selectedValue === "-") {
+    const allBooks = books.map((book) => getBookRow(book));
+    bookTable.append(...allBooks);
+    return;
+  }
+
+  const filteredBooks = books.filter(
+    (book) => book.publisher.toLowerCase() === selectedValue,
+  );
+  const filterOption = filteredBooks.map((book) => getBookRow(book));
+  bookTable.append(...filterOption);
 });
