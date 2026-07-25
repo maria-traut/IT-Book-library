@@ -1,6 +1,6 @@
 import { fetchBooks } from "./api.js";
-import { getBookRow } from "../types/types.js";
-import type { TPublisherFilter } from "../types/types.js";
+import { renderBookRow } from "../types/books.js";
+import type { TPublisherFilter } from "../types/books.js";
 
 const bookTableBody = document.getElementById(
   "book-table-body",
@@ -17,7 +17,7 @@ const bookCount = document.getElementById("book-count") as HTMLHeadingElement;
 
 const books = await fetchBooks();
 
-const bookList = books.map((book) => getBookRow(book));
+const bookList = books.map((book) => renderBookRow(book));
 bookTableBody.append(...bookList);
 updateBookCount(books.length);
 
@@ -36,7 +36,7 @@ searchForm.addEventListener("submit", async (event) => {
 
   const foundBooks = books
     .filter((book) => book.title.toLowerCase().includes(query.toLowerCase()))
-    .map((book) => getBookRow(book));
+    .map((book) => renderBookRow(book));
 
   if (foundBooks.length <= 0) {
     const p = document.createElement("p");
@@ -54,7 +54,7 @@ filterSelection.addEventListener("change", () => {
   bookTableBody.innerHTML = "";
 
   if (selectedValue === "-") {
-    const allBooks = books.map((book) => getBookRow(book));
+    const allBooks = books.map((book) => renderBookRow(book));
     bookTableBody.append(...allBooks);
     updateBookCount(allBooks.length);
     return;
@@ -62,7 +62,7 @@ filterSelection.addEventListener("change", () => {
 
   const filteredBooks = books
     .filter((book) => book.publisher.toLowerCase() === selectedValue)
-    .map((book) => getBookRow(book));
+    .map((book) => renderBookRow(book));
   bookTableBody.append(...filteredBooks);
   updateBookCount(filteredBooks.length);
 });
