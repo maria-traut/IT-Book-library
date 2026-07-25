@@ -16,8 +16,6 @@ type TBookPreview = Pick<IBook, "title" | "author" | "isbn" | "publisher">;
 
 export type TBookDetails = Omit<IBook, "id" | "isbn" | "price" | "userId">;
 
-export type TPublisherFilter = "-" | "leanpub" | "mcgraw-hill";
-
 export function renderBookRow(book: TBookPreview): HTMLTableRowElement {
   const bookRow = document.createElement("tr");
 
@@ -55,7 +53,7 @@ export function renderBookRow(book: TBookPreview): HTMLTableRowElement {
     location.href = `/detail?isbn=${book.isbn}`;
   });
 
-  bookRow.append(likeButton, title, author, isbn, publisher, detailsButton);
+  bookRow.append(likeButton, title, isbn, author, publisher, detailsButton);
 
   return bookRow;
 }

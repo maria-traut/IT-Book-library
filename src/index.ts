@@ -1,6 +1,6 @@
 import { fetchBooks } from "./api.js";
 import { renderBookRow } from "../types/books.js";
-import type { TPublisherFilter } from "../types/books.js";
+import type { TPublisher } from "../types/publishers.js";
 
 const bookTableBody = document.getElementById(
   "book-table-body",
@@ -49,8 +49,19 @@ searchForm.addEventListener("submit", async (event) => {
 });
 
 //filter
+const publishers = books.map((book) => book.publisher);
+const uniquePublishers = publishers.filter(
+  (publisher, index) => publishers.indexOf(publisher) === index,
+);
+uniquePublishers.forEach((uniqueP) => {
+  const option = document.createElement("option");
+  option.value = uniqueP.toLowerCase();
+  option.textContent = uniqueP;
+  filterSelection.append(option);
+});
+
 filterSelection.addEventListener("change", () => {
-  const selectedValue = filterSelection.value as TPublisherFilter;
+  const selectedValue = filterSelection.value as TPublisher;
   bookTableBody.innerHTML = "";
 
   if (selectedValue === "-") {
