@@ -1,13 +1,22 @@
 export interface IBook {
+  id: string;
   title: string;
+  subtitle: string;
   isbn: string;
+  abstract: string;
   author: string;
   publisher: string;
+  price: string;
+  numPages: number;
+  cover: string;
+  userId: number;
 }
 
-export type TPublisherFilter = "-" | "leanpub" | "mcgraw-hill";
+type TBookPreview = Pick<IBook, "title" | "author" | "isbn" | "publisher">;
 
-export function getBookRow(book: IBook): HTMLTableRowElement {
+export type TBookDetails = Omit<IBook, "id" | "isbn" | "price" | "userId">;
+
+export function renderBookRow(book: TBookPreview): HTMLTableRowElement {
   const bookRow = document.createElement("tr");
 
   const title = document.createElement("td");
@@ -40,7 +49,11 @@ export function getBookRow(book: IBook): HTMLTableRowElement {
   detailsButton.className = "button";
   detailsButton.textContent = "Detail";
 
-  bookRow.append(likeButton, title, author, isbn, publisher, detailsButton);
+  detailsButton.addEventListener("click", () => {
+    location.href = `/detail?isbn=${book.isbn}`;
+  });
+
+  bookRow.append(likeButton, title, isbn, author, publisher, detailsButton);
 
   return bookRow;
 }

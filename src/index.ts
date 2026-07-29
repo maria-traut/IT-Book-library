@@ -1,6 +1,6 @@
 import { fetchBooks } from "./api.js";
-import { getBookRow } from "../types/types.js";
-import type { TPublisherFilter } from "../types/types.js";
+import { renderBookRow } from "../types/books.js";
+import type { TPublisher } from "../types/publishers.js";
 
 const bookTableBody = document.getElementById(
   "book-table-body",
@@ -17,10 +17,12 @@ const bookCount = document.getElementById("book-count") as HTMLHeadingElement;
 
 const books = await fetchBooks();
 
-const bookList = books.map((book) => getBookRow(book));
+// book table
+const bookList = books.map((book) => renderBookRow(book));
 bookTableBody.append(...bookList);
 updateBookCount(books.length);
 
+// search
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.target as HTMLFormElement;
@@ -35,7 +37,7 @@ searchForm.addEventListener("submit", async (event) => {
 
   const foundBooks = books
     .filter((book) => book.title.toLowerCase().includes(query.toLowerCase()))
-    .map((book) => getBookRow(book));
+    .map((book) => renderBookRow(book));
 
   if (foundBooks.length <= 0) {
     const p = document.createElement("p");
@@ -47,12 +49,24 @@ searchForm.addEventListener("submit", async (event) => {
   updateBookCount(foundBooks.length);
 });
 
+// filter
+const publishers = books.map((book) => book.publisher);
+const uniquePublishers = publishers.filter(
+  (publisher, index) => publishers.indexOf(publisher) === index,
+);
+uniquePublishers.forEach((uniqueP) => {
+  const option = document.createElement("option");
+  option.value = uniqueP.toLowerCase();
+  option.textContent = uniqueP;
+  filterSelection.append(option);
+});
+
 filterSelection.addEventListener("change", () => {
-  const selectedValue = filterSelection.value as TPublisherFilter;
+  const selectedValue = filterSelection.value as TPublisher;
   bookTableBody.innerHTML = "";
 
   if (selectedValue === "-") {
-    const allBooks = books.map((book) => getBookRow(book));
+    const allBooks = books.map((book) => renderBookRow(book));
     bookTableBody.append(...allBooks);
     updateBookCount(allBooks.length);
     return;
@@ -60,11 +74,12 @@ filterSelection.addEventListener("change", () => {
 
   const filteredBooks = books
     .filter((book) => book.publisher.toLowerCase() === selectedValue)
-    .map((book) => getBookRow(book));
+    .map((book) => renderBookRow(book));
   bookTableBody.append(...filteredBooks);
   updateBookCount(filteredBooks.length);
 });
 
+// count
 function updateBookCount(count: number) {
   bookCount.textContent = `${count} Books displayed`;
 }
