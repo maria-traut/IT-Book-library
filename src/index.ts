@@ -17,11 +17,12 @@ const bookCount = document.getElementById("book-count") as HTMLHeadingElement;
 
 const books = await fetchBooks();
 
+// book table
 const bookList = books.map((book) => renderBookRow(book));
 bookTableBody.append(...bookList);
 updateBookCount(books.length);
 
-//search
+// search
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.target as HTMLFormElement;
@@ -48,7 +49,7 @@ searchForm.addEventListener("submit", async (event) => {
   updateBookCount(foundBooks.length);
 });
 
-//filter
+// filter
 const publishers = books.map((book) => book.publisher);
 const uniquePublishers = publishers.filter(
   (publisher, index) => publishers.indexOf(publisher) === index,
